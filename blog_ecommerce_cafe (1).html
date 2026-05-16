@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog E-Commerce Café Colombiano | Café de los Andes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --coffee-dark: #2D1810;
+            --coffee-medium: #5C3D2E;
+            --coffee-light: #8B6F47;
+            --cream: #F5E6D3;
+            --gold: #D4AF37;
+            --green: #4A7C59;
+            --white: #FFFFFF;
+            --shadow: rgba(45, 24, 16, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #E8D5C4 100%);
+            color: var(--coffee-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, var(--coffee-dark) 0%, var(--coffee-medium) 100%);
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(74, 124, 89, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero {
+            position: relative;
+            padding: 80px 40px;
+            text-align: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .blog-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5em;
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .blog-subtitle {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1.4em;
+            color: var(--cream);
+            margin-bottom: 30px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .blog-description {
+            font-size: 1.2em;
+            color: var(--cream);
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        /* NAVIGATION */
+        .nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1em;
+            font-weight: 600;
+            color: var(--coffee-dark);
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid transparent;
+        }
+
+        .nav-link:hover {
+            background: var(--coffee-dark);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        /* BLOG POSTS GRID */
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .post-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px var(--shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .post-card:nth-child(1) { animation-delay: 0.1s; }
+        .post-card:nth-child(2) { animation-delay: 0.2s; }
+        .post-card:nth-child(3) { animation-delay: 0.3s; }
+        .post-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .post-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px var(--shadow);
+        }
+
+        .post-image {
+            width: 100%;
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .post-category {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--gold);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.85em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .post-content {
+            padding: 30px;
+        }
+
+        .post-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--coffee-dark);
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .post-excerpt {
+            font-size: 1.05em;
+            color: var(--coffee-medium);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .post-meta {
+            display: flex;
+            gap: 20px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9em;
+            color: var(--coffee-light);
+            margin-bottom: 20px;
+        }
+
+        .read-more {
+            display: inline-block;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 700;
+            color: var(--coffee-dark);
+            text-decoration: none;
+            padding: 12px 30px;
+            border: 2px solid var(--coffee-dark);
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9em;
+        }
+
+        .read-more:hover {
+            background: var(--coffee-dark);
+            color: var(--white);
+            transform: translateX(5px);
+        }
+
+        /* FULL POST */
+        .full-post {
+            display: none;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 60px;
+            box-shadow: 0 10px 40px var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .full-post.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .back-button {
+            display: inline-block;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            color: var(--coffee-dark);
+            text-decoration: none;
+            padding: 10px 25px;
+            border: 2px solid var(--coffee-dark);
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+        }
+
+        .back-button:hover {
+            background: var(--coffee-dark);
+            color: var(--white);
+        }
+
+        .post-full-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            font-weight: 900;
+            color: var(--coffee-dark);
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .post-full-content {
+            font-size: 1.15em;
+            line-height: 1.9;
+            color: var(--coffee-dark);
+        }
+
+        .post-full-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--coffee-dark);
+            margin: 50px 0 25px;
+            padding-top: 30px;
+            border-top: 3px solid var(--gold);
+        }
+
+        .post-full-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7em;
+            font-weight: 700;
+            color: var(--coffee-medium);
+            margin: 35px 0 20px;
+        }
+
+        .post-full-content p {
+            margin-bottom: 25px;
+        }
+
+        .post-full-content ul {
+            margin: 25px 0 25px 30px;
+        }
+
+        .post-full-content li {
+            margin-bottom: 12px;
+            padding-left: 10px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #FFF8E7 0%, #FFE8C5 100%);
+            border-left: 5px solid var(--gold);
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+            border-left: 5px solid var(--green);
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 10px;
+        }
+
+        /* MAPA CONCEPTUAL */
+        .concept-map {
+            background: var(--white);
+            padding: 60px;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 10px 40px var(--shadow);
+        }
+
+        .map-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            font-weight: 900;
+            color: var(--coffee-dark);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .map-container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .map-node {
+            background: var(--white);
+            border: 3px solid var(--coffee-dark);
+            border-radius: 15px;
+            padding: 20px 30px;
+            position: absolute;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .map-node:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px var(--shadow);
+            z-index: 10;
+        }
+
+        .map-node.central {
+            background: linear-gradient(135deg, var(--coffee-dark) 0%, var(--coffee-medium) 100%);
+            color: var(--white);
+            font-size: 1.3em;
+            font-weight: 700;
+            padding: 30px 40px;
+            border: none;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 280px;
+            text-align: center;
+        }
+
+        .map-node.level1 {
+            background: linear-gradient(135deg, var(--gold) 0%, #C9A959 100%);
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.1em;
+            border-color: var(--gold);
+            width: 220px;
+            text-align: center;
+        }
+
+        .map-node.level2 {
+            background: var(--cream);
+            color: var(--coffee-dark);
+            font-weight: 600;
+            font-size: 0.95em;
+            width: 200px;
+        }
+
+        .map-node.level2 ul {
+            margin: 10px 0 0 0;
+            padding: 0 0 0 20px;
+        }
+
+        .map-node.level2 li {
+            margin: 5px 0;
+            font-size: 0.9em;
+            font-weight: 400;
+        }
+
+        /* SVG LINES */
+        .connection-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--coffee-dark);
+            color: var(--cream);
+            padding: 50px 40px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-text {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        .footer-credits {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95em;
+            color: var(--gold);
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(245, 230, 211, 0.3);
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .blog-title { font-size: 2.5em; }
+            .posts-grid { grid-template-columns: 1fr; }
+            .full-post { padding: 30px; }
+            .post-full-title { font-size: 2.2em; }
+            .concept-map { padding: 30px 20px; }
+            .map-node { font-size: 0.85em !important; width: 150px !important; padding: 15px !important; }
+            .map-node.central { width: 200px !important; font-size: 1.1em !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="hero">
+            <h1 class="blog-title">☕ Café de los Andes</h1>
+            <p class="blog-subtitle">Blog de E-Commerce & Café Colombiano</p>
+            <p class="blog-description">
+                Descubre cómo el comercio electrónico está transformando la industria del café colombiano. 
+                Desde las montañas de los Andes hasta tu taza, conectando productores con el mundo.
+            </p>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#" class="nav-link" onclick="showHome(); return false;">Inicio</a>
+            <a href="#post1" class="nav-link" onclick="showPost('post1'); return false;">E-Commerce</a>
+            <a href="#post2" class="nav-link" onclick="showPost('post2'); return false;">Mapa Conceptual</a>
+            <a href="#post3" class="nav-link" onclick="showPost('post3'); return false;">Café Colombiano</a>
+            <a href="#post4" class="nav-link" onclick="showPost('post4'); return false;">Marketing 4P + 4C</a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container" id="mainContainer">
+        
+        <!-- HOME - POSTS GRID -->
+        <div id="postsGrid" class="posts-grid">
+            
+            <!-- POST 1: QUÉ ES E-COMMERCE -->
+            <article class="post-card" onclick="showPost('post1')">
+                <div class="post-image" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22><rect fill=%22%235C3D2E%22 width=%22400%22 height=%22300%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23F5E6D3%22 font-size=%2240%22 font-weight=%22bold%22>💻🛒</text></svg>');">
+                    <span class="post-category">Conceptos Básicos</span>
+                </div>
+                <div class="post-content">
+                    <h2 class="post-title">¿Qué es el E-Commerce?</h2>
+                    <div class="post-meta">
+                        <span>📅 Mayo 15, 2026</span>
+                        <span>⏱️ 8 min lectura</span>
+                    </div>
+                    <p class="post-excerpt">
+                        Descubre los conceptos fundamentales del comercio electrónico, sus tipos, modelos de negocio y cómo ha revolucionado la forma de comprar y vender en la era digital.
+                    </p>
+                    <a href="#post1" class="read-more" onclick="showPost('post1'); return false;">Leer más →</a>
+                </div>
+            </article>
+
+            <!-- POST 2: MAPA CONCEPTUAL -->
+            <article class="post-card" onclick="showPost('post2')">
+                <div class="post-image" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22><rect fill=%22%23D4AF37%22 width=%22400%22 height=%22300%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2240%22 font-weight=%22bold%22>🗺️📊</text></svg>');">
+                    <span class="post-category">Visual</span>
+                </div>
+                <div class="post-content">
+                    <h2 class="post-title">Mapa Conceptual de E-Commerce</h2>
+                    <div class="post-meta">
+                        <span>📅 Mayo 15, 2026</span>
+                        <span>⏱️ 5 min lectura</span>
+                    </div>
+                    <p class="post-excerpt">
+                        Visualiza todos los componentes esenciales del e-commerce en un mapa conceptual interactivo: tipos, elementos, estrategias y tecnologías que hacen posible el comercio digital.
+                    </p>
+                    <a href="#post2" class="read-more" onclick="showPost('post2'); return false;">Ver mapa →</a>
+                </div>
+            </article>
+
+            <!-- POST 3: CAFÉ COLOMBIANO -->
+            <article class="post-card" onclick="showPost('post3')">
+                <div class="post-image" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22><rect fill=%22%234A7C59%22 width=%22400%22 height=%22300%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2240%22 font-weight=%22bold%22>☕🇨🇴</text></svg>');">
+                    <span class="post-category">Producto</span>
+                </div>
+                <div class="post-content">
+                    <h2 class="post-title">Café Colombiano: De la Finca al E-Commerce</h2>
+                    <div class="post-meta">
+                        <span>📅 Mayo 15, 2026</span>
+                        <span>⏱️ 10 min lectura</span>
+                    </div>
+                    <p class="post-excerpt">
+                        Conoce cómo la producción de café colombiano a gran escala se integra con el comercio electrónico, desde las 500 hectáreas en el Eje Cafetero hasta el consumidor global.
+                    </p>
+                    <a href="#post3" class="read-more" onclick="showPost('post3'); return false;">Leer más →</a>
+                </div>
+            </article>
+
+            <!-- POST 4: MARKETING MIX -->
+            <article class="post-card" onclick="showPost('post4')">
+                <div class="post-image" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22><rect fill=%22%238B6F47%22 width=%22400%22 height=%22300%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2240%22 font-weight=%22bold%22>📈🎯</text></svg>');">
+                    <span class="post-category">Marketing</span>
+                </div>
+                <div class="post-content">
+                    <h2 class="post-title">Las 4P + 4C del Café E-Commerce</h2>
+                    <div class="post-meta">
+                        <span>📅 Mayo 15, 2026</span>
+                        <span>⏱️ 12 min lectura</span>
+                    </div>
+                    <p class="post-excerpt">
+                        Análisis completo del Marketing Mix (Producto, Precio, Plaza, Promoción) y las 4C (Consumidor, Costo, Conveniencia, Comunicación) aplicados a la venta online de café.
+                    </p>
+                    <a href="#post4" class="read-more" onclick="showPost('post4'); return false;">Leer más →</a>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- FULL POST 1: QUÉ ES E-COMMERCE -->
+        <div id="post1" class="full-post">
+            <a href="#" class="back-button" onclick="showHome(); return false;">← Volver al inicio</a>
+            
+            <h1 class="post-full-title">¿Qué es el E-Commerce?</h1>
+            
+            <div class="post-full-content">
+                <p><strong>El comercio electrónico (e-commerce)</strong> es la compra y venta de productos o servicios a través de internet. Este modelo de negocio ha transformado radicalmente la forma en que las empresas y consumidores realizan transacciones comerciales, eliminando barreras geográficas y temporales.</p>
+
+                <div class="highlight-box">
+                    <h3>📌 Definición Formal</h3>
+                    <p>Según la Cámara de Comercio Internacional, el e-commerce abarca todas las transacciones comerciales realizadas a través de medios electrónicos, incluyendo la promoción, pedido, pago, entrega y servicio posventa de productos y servicios.</p>
+                </div>
+
+                <h2>Historia del E-Commerce</h2>
+                <p>El comercio electrónico no es tan nuevo como parece. Sus orígenes se remontan a:</p>
+                <ul>
+                    <li><strong>1970s:</strong> Primeros sistemas EDI (Electronic Data Interchange) entre empresas</li>
+                    <li><strong>1994:</strong> Primera venta online documentada - un CD de Sting por $12.48</li>
+                    <li><strong>1995:</strong> Nacimiento de Amazon y eBay</li>
+                    <li><strong>2000s:</strong> Explosión del e-commerce con mejoras en seguridad y logística</li>
+                    <li><strong>2020-2025:</strong> Aceleración masiva debido a la pandemia y digitalización global</li>
+                </ul>
+
+                <h2>Tipos de E-Commerce</h2>
+
+                <h3>Según los Participantes:</h3>
+                <p><strong>1. B2C (Business to Consumer)</strong><br>
+                Empresas que venden directamente a consumidores finales. Es el modelo más común y conocido. Ejemplos: Amazon, tiendas online de ropa, nuestra plataforma de café.</p>
+
+                <p><strong>2. B2B (Business to Business)</strong><br>
+                Transacciones entre empresas. Un productor de café que vende granos a tostadores o distribuidores mayoristas.</p>
+
+                <p><strong>3. C2C (Consumer to Consumer)</strong><br>
+                Consumidores vendiendo a otros consumidores. Plataformas como Mercado Libre, eBay, o grupos de Facebook Marketplace.</p>
+
+                <p><strong>4. C2B (Consumer to Business)</strong><br>
+                Consumidores ofreciendo productos o servicios a empresas. Influencers que ofrecen promoción, freelancers en Fiverr o Upwork.</p>
+
+                <h3>Según el Tipo de Producto:</h3>
+                <ul>
+                    <li><strong>Productos físicos:</strong> Café, libros, ropa, electrónicos</li>
+                    <li><strong>Productos digitales:</strong> Software, cursos online, música, e-books</li>
+                    <li><strong>Servicios:</strong> Consultoría, diseño, marketing digital</li>
+                    <li><strong>Suscripciones:</strong> Netflix, Spotify, cajas mensuales de café</li>
+                </ul>
+
+                <h2>Componentes Esenciales del E-Commerce</h2>
+
+                <p><strong>1. Plataforma de Venta</strong><br>
+                El sitio web o aplicación donde se muestran los productos. Puede ser:</p>
+                <ul>
+                    <li>Tienda propia (Shopify, WooCommerce, Magento)</li>
+                    <li>Marketplace (Amazon, Mercado Libre)</li>
+                    <li>Redes sociales (Instagram Shopping, Facebook Marketplace)</li>
+                </ul>
+
+                <p><strong>2. Catálogo de Productos</strong><br>
+                Fotografías de alta calidad, descripciones detalladas, precios, disponibilidad en tiempo real.</p>
+
+                <p><strong>3. Carrito de Compras</strong><br>
+                Sistema que permite a los usuarios seleccionar productos, modificar cantidades y proceder al pago.</p>
+
+                <p><strong>4. Pasarela de Pago</strong><br>
+                Sistema seguro para procesar pagos con tarjeta, transferencias, billeteras digitales (PayPal, Stripe, Mercado Pago).</p>
+
+                <p><strong>5. Sistema de Gestión de Inventario</strong><br>
+                Control en tiempo real de stock, alertas de productos agotados, sincronización con proveedores.</p>
+
+                <p><strong>6. Logística y Envíos</strong><br>
+                Integración con empresas de mensajería, cálculo automático de costos de envío, tracking de pedidos.</p>
+
+                <p><strong>7. CRM y Servicio al Cliente</strong><br>
+                Chat en vivo, email automatizado, gestión de devoluciones, programa de fidelización.</p>
+
+                <div class="info-box">
+                    <h3>💡 Dato Importante</h3>
+                    <p>Según proyecciones de Statista, el mercado global de e-commerce alcanzará los <strong>$6.8 billones de dólares en 2026</strong>, representando aproximadamente el 23% de todas las ventas minoristas a nivel mundial.</p>
+                </div>
+
+                <h2>Ventajas del E-Commerce</h2>
+                <ul>
+                    <li>✅ <strong>Alcance global:</strong> Vender a cualquier parte del mundo 24/7</li>
+                    <li>✅ <strong>Menores costos:</strong> No necesitas tienda física, menos empleados</li>
+                    <li>✅ <strong>Escalabilidad:</strong> Crece sin limitaciones físicas</li>
+                    <li>✅ <strong>Personalización:</strong> Recomendaciones basadas en IA y datos del cliente</li>
+                    <li>✅ <strong>Métricas precisas:</strong> Análisis detallado del comportamiento del consumidor</li>
+                    <li>✅ <strong>Conveniencia:</strong> Clientes compran desde cualquier dispositivo</li>
+                </ul>
+
+                <h2>Desafíos del E-Commerce</h2>
+                <ul>
+                    <li>⚠️ <strong>Competencia intensa:</strong> Mercado saturado en muchos sectores</li>
+                    <li>⚠️ <strong>Confianza del cliente:</strong> Superar el miedo a fraudes online</li>
+                    <li>⚠️ <strong>Logística compleja:</strong> Gestión de envíos, devoluciones, inventario</li>
+                    <li>⚠️ <strong>Seguridad:</strong> Protección de datos personales y bancarios</li>
+                    <li>⚠️ <strong>Costos de adquisición:</strong> Marketing digital puede ser costoso</li>
+                </ul>
+
+                <h2>Tendencias Actuales en E-Commerce (2025-2026)</h2>
+                <p><strong>1. Inteligencia Artificial y Personalización</strong><br>
+                El 70% de las empresas ya implementan IA para recomendaciones personalizadas, chatbots y análisis predictivo.</p>
+
+                <p><strong>2. M-Commerce (Mobile Commerce)</strong><br>
+                Aproximadamente el 70% de las compras online se realizan desde dispositivos móviles.</p>
+
+                <p><strong>3. Social Commerce</strong><br>
+                Compras directas desde Instagram, TikTok, Facebook sin salir de la plataforma.</p>
+
+                <p><strong>4. Sostenibilidad</strong><br>
+                Consumidores prefieren marcas con prácticas sostenibles, empaques eco-friendly y transparencia en la cadena de suministro.</p>
+
+                <p><strong>5. Experiencias Omnicanal</strong><br>
+                Integración perfecta entre tienda física, online, app móvil y redes sociales.</p>
+
+                <div class="highlight-box">
+                    <h3>🚀 Para Emprendedores</h3>
+                    <p>Iniciar un e-commerce hoy es más accesible que nunca. Con plataformas como Shopify o WooCommerce, puedes tener tu tienda online funcionando en días, no meses. El verdadero desafío está en la diferenciación, el marketing efectivo y la experiencia del cliente.</p>
+                </div>
+
+                <h2>Conclusión</h2>
+                <p>El e-commerce no es solo una tendencia, es el presente y futuro del comercio. Para el sector agrícola, específicamente el café colombiano, representa una oportunidad única de conectar directamente con consumidores globales, eliminar intermediarios y contar la historia detrás de cada taza.</p>
+
+                <p>En los siguientes artículos de este blog, exploraremos cómo aplicar estos conceptos específicamente al negocio del café colombiano, desde la producción a gran escala hasta la entrega al consumidor final.</p>
+            </div>
+        </div>
+
+        <!-- FULL POST 2: MAPA CONCEPTUAL (continued in next part) -->
+        <div id="post2" class="full-post">
+            <a href="#" class="back-button" onclick="showHome(); return false;">← Volver al inicio</a>
+            
+            <h1 class="post-full-title">Mapa Conceptual de E-Commerce</h1>
+            
+            <div class="post-full-content">
+                <p>El comercio electrónico es un ecosistema complejo con múltiples componentes interconectados. Este mapa conceptual visualiza la estructura, elementos clave y relaciones dentro del e-commerce moderno.</p>
+
+                <div class="concept-map">
+                    <h2 class="map-title">📊 Estructura Completa del E-Commerce</h2>
+                    
+                    <div class="map-container" style="height: 1200px; position: relative;">
+                        <!-- SVG para líneas de conexión -->
+                        <svg class="connection-line" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Líneas desde el centro a nivel 1 -->
+                            <line x1="600" y1="600" x2="300" y2="200" stroke="#5C3D2E" stroke-width="2" opacity="0.3"/>
+                            <line x1="600" y1="600" x2="900" y2="200" stroke="#5C3D2E" stroke-width="2" opacity="0.3"/>
+                            <line x1="600" y1="600" x2="100" y2="600" stroke="#5C3D2E" stroke-width="2" opacity="0.3"/>
+                            <line x1="600" y1="600" x2="1100" y2="600" stroke="#5C3D2E" stroke-width="2" opacity="0.3"/>
+                            <line x1="600" y1="600" x2="300" y2="1000" stroke="#5C3D2E" stroke-width="2" opacity="0.3"/>
+                            <line x1="600" y1="600" x2="900" y2="1000" stroke="#5C3D2E" stroke-width="2" opacity="0.3"/>
+                        </svg>
+
+                        <!-- NODO CENTRAL -->
+                        <div class="map-node central">
+                            E-COMMERCE<br>
+                            Comercio Electrónico
+                        </div>
+
+                        <!-- NIVEL 1: CONCEPTOS PRINCIPALES -->
+                        <div class="map-node level1" style="top: 150px; left: 180px;">
+                            TIPOS DE<br>E-COMMERCE
+                        </div>
+
+                        <div class="map-node level1" style="top: 150px; right: 180px;">
+                            MODELOS DE<br>NEGOCIO
+                        </div>
+
+                        <div class="map-node level1" style="top: 50%; left: 20px; transform: translateY(-50%);">
+                            PLATAFORMAS<br>TECNOLÓGICAS
+                        </div>
+
+                        <div class="map-node level1" style="top: 50%; right: 20px; transform: translateY(-50%);">
+                            ELEMENTOS<br>CLAVE
+                        </div>
+
+                        <div class="map-node level1" style="bottom: 150px; left: 180px;">
+                            ESTRATEGIAS<br>MARKETING
+                        </div>
+
+                        <div class="map-node level1" style="bottom: 150px; right: 180px;">
+                            TENDENCIAS<br>2026
+                        </div>
+
+                        <!-- NIVEL 2: DETALLES - TIPOS -->
+                        <div class="map-node level2" style="top: 20px; left: 20px;">
+                            <strong>Según Participantes:</strong>
+                            <ul>
+                                <li>B2C (Empresa-Cliente)</li>
+                                <li>B2B (Empresa-Empresa)</li>
+                                <li>C2C (Cliente-Cliente)</li>
+                                <li>C2B (Cliente-Empresa)</li>
+                            </ul>
+                        </div>
+
+                        <div class="map-node level2" style="top: 280px; left: 20px;">
+                            <strong>Según Producto:</strong>
+                            <ul>
+                                <li>Productos físicos</li>
+                                <li>Productos digitales</li>
+                                <li>Servicios online</li>
+                                <li>Suscripciones</li>
+                            </ul>
+                        </div>
+
+                        <!-- NIVEL 2: DETALLES - MODELOS -->
+                        <div class="map-node level2" style="top: 20px; right: 20px;">
+                            <strong>Principales:</strong>
+                            <ul>
+                                <li>Dropshipping</li>
+                                <li>Stock propio</li>
+                                <li>Marketplace</li>
+                                <li>Freemium</li>
+                                <li>Suscripción</li>
+                            </ul>
+                        </div>
+
+                        <div class="map-node level2" style="top: 280px; right: 20px;">
+                            <strong>Ventajas:</strong>
+                            <ul>
+                                <li>Alcance global 24/7</li>
+                                <li>Menores costos fijos</li>
+                                <li>Escalabilidad rápida</li>
+                                <li>Datos del cliente</li>
+                            </ul>
+                        </div>
+
+                        <!-- NIVEL 2: DETALLES - PLATAFORMAS -->
+                        <div class="map-node level2" style="top: 360px; left: 20px;">
+                            <strong>Software:</strong>
+                            <ul>
+                                <li>Shopify</li>
+                                <li>WooCommerce</li>
+                                <li>Magento</li>
+                                <li>PrestaShop</li>
+                            </ul>
+                        </div>
+
+                        <div class="map-node level2" style="top: 640px; left: 20px;">
+                            <strong>Marketplaces:</strong>
+                            <ul>
+                                <li>Amazon</li>
+                                <li>Mercado Libre</li>
+                                <li>eBay</li>
+                                <li>Etsy</li>
+                            </ul>
+                        </div>
+
+                        <!-- NIVEL 2: DETALLES - ELEMENTOS -->
+                        <div class="map-node level2" style="top: 360px; right: 20px;">
+                            <strong>Frontend:</strong>
+                            <ul>
+                                <li>Catálogo productos</li>
+                                <li>Carrito de compras</li>
+                                <li>Búsqueda y filtros</li>
+                                <li>UX/UI responsive</li>
+                            </ul>
+                        </div>
+
+                        <div class="map-node level2" style="top: 640px; right: 20px;">
+                            <strong>Backend:</strong>
+                            <ul>
+                                <li>Gestión inventario</li>
+                                <li>Pasarela de pago</li>
+                                <li>CRM</li>
+                                <li>Analítica</li>
+                            </ul>
+                        </div>
+
+                        <!-- NIVEL 2: DETALLES - MARKETING -->
+                        <div class="map-node level2" style="bottom: 20px; left: 20px;">
+                            <strong>Adquisición:</strong>
+                            <ul>
+                                <li>SEO (orgánico)</li>
+                                <li>SEM (Google Ads)</li>
+                                <li>Social Ads</li>
+                                <li>Email Marketing</li>
+                                <li>Influencers</li>
+                            </ul>
+                        </div>
+
+                        <div class="map-node level2" style="bottom: 280px; left: 20px;">
+                            <strong>Retención:</strong>
+                            <ul>
+                                <li>Programas lealtad</li>
+                                <li>Remarketing</li>
+                                <li>Personalización</li>
+                                <li>Contenido valor</li>
+                            </ul>
+                        </div>
+
+                        <!-- NIVEL 2: DETALLES - TENDENCIAS -->
+                        <div class="map-node level2" style="bottom: 20px; right: 20px;">
+                            <strong>Tecnología:</strong>
+                            <ul>
+                                <li>IA y personalización</li>
+                                <li>Chatbots avanzados</li>
+                                <li>AR/VR producto</li>
+                                <li>Voice commerce</li>
+                            </ul>
+                        </div>
+
+                        <div class="map-node level2" style="bottom: 280px; right: 20px;">
+                            <strong>Experiencia:</strong>
+                            <ul>
+                                <li>M-commerce (móvil)</li>
+                                <li>Social commerce</li>
+                                <li>Live shopping</li>
+                                <li>Sostenibilidad</li>
+                            </ul>
+                        </div>
+
+                        <!-- LOGÍSTICA -->
+                        <div class="map-node level2" style="top: 920px; left: 20px;">
+                            <strong>Logística:</strong>
+                            <ul>
+                                <li>Fulfillment centers</li>
+                                <li>Last-mile delivery</li>
+                                <li>Tracking tiempo real</li>
+                                <li>Devoluciones fáciles</li>
+                            </ul>
+                        </div>
+
+                        <!-- PAGOS -->
+                        <div class="map-node level2" style="top: 920px; right: 20px;">
+                            <strong>Métodos de Pago:</strong>
+                            <ul>
+                                <li>Tarjetas crédito/débito</li>
+                                <li>PayPal / Stripe</li>
+                                <li>Transferencias</li>
+                                <li>Criptomonedas</li>
+                                <li>Pago contra entrega</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 50px;">
+                    <h3>🔍 Cómo Usar Este Mapa</h3>
+                    <p>Este mapa conceptual muestra la interconexión de todos los elementos del e-commerce. El nodo central representa el concepto principal, los nodos de nivel 1 (dorados) son las categorías principales, y los nodos de nivel 2 (crema) contienen los detalles específicos de cada categoría.</p>
+                    <p><strong>Tip:</strong> Pasa el cursor sobre cualquier nodo para ver más detalles. Las líneas muestran las relaciones entre conceptos.</p>
+                </div>
+
+                <h2>Elementos Interconectados</h2>
+                <p>El e-commerce exitoso requiere la integración armoniosa de todos estos componentes:</p>
+
+                <p><strong>1. La Plataforma Tecnológica</strong> debe ser robusta y escalable para soportar tráfico y transacciones.</p>
+
+                <p><strong>2. Los Elementos Clave</strong> (catálogo, carrito, pagos) deben ofrecer una experiencia fluida al usuario.</p>
+
+                <p><strong>3. Las Estrategias de Marketing</strong> deben atraer tráfico calificado y convertir visitantes en clientes.</p>
+
+                <p><strong>4. La Logística</strong> debe garantizar entregas rápidas y confiables.</p>
+
+                <p><strong>5. Las Tendencias Emergentes</strong> deben ser adoptadas para mantenerse competitivo.</p>
+
+                <div class="info-box">
+                    <h3>💡 Aplicación al Café Colombiano</h3>
+                    <p>En nuestro caso específico de café colombiano, este mapa nos ayuda a visualizar cómo conectar las 500 hectáreas de producción en el Eje Cafetero con clientes en todo el mundo a través de una plataforma B2C, usando estrategias de contenido que cuenten la historia del café, logística especializada para mantener la frescura, y tendencias de sostenibilidad que valoran nuestros consumidores conscientes.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FULL POST 3: CAFÉ COLOMBIANO (continued in next message due to length) -->
+<div id="post3" class="full-post">
+            <a href="#" class="back-button" onclick="showHome(); return false;">← Volver al inicio</a>
+            
+            <h1 class="post-full-title">☕ Café Colombiano: De la Finca al E-Commerce</h1>
+            
+            <div class="post-full-content">
+                <p>Colombia es sinónimo de café de calidad mundial. Nuestro proyecto combina la tradición cafetera colombiana con la innovación del comercio electrónico, conectando directamente a productores con consumidores globales.</p>
+
+                <h2>🌄 Nuestra Operación: Producción a Gran Escala</h2>
+                
+                <div class="highlight-box">
+                    <h3>📍 Ubicación y Escala</h3>
+                    <p><strong>Región:</strong> Eje Cafetero (Quindío, Risaralda, Caldas)<br>
+                    <strong>Extensión:</strong> 500 hectáreas de cultivo<br>
+                    <strong>Altitud:</strong> 1,400 - 1,800 metros sobre el nivel del mar<br>
+                    <strong>Área de influencia:</strong> 3 municipios con población combinada de 250,000 habitantes<br>
+                    <strong>Producción anual:</strong> 1,200 toneladas de café pergamino seco<br>
+                    <strong>Empleos directos:</strong> 180 personas permanentes + 350 en temporada de cosecha</p>
+                </div>
+
+                <h2>🌱 El Proceso de Producción</h2>
+
+                <h3>1. Cultivo (Meses 1-36)</h3>
+                <p>Nuestras fincas cultivan principalmente <strong>Coffea arabica</strong> variedades Caturra, Colombia y Castillo. El ciclo desde la siembra hasta la primera cosecha toma aproximadamente 3 años.</p>
+                <ul>
+                    <li><strong>Siembra:</strong> Selección de semillas certificadas, germinación en viveros controlados</li>
+                    <li><strong>Trasplante:</strong> A los 6 meses, cuando alcanzan 15-20 cm de altura</li>
+                    <li><strong>Mantenimiento:</strong> Fertilización orgánica, control biológico de plagas, podas técnicas</li>
+                    <li><strong>Sombrío:</strong> Árboles nativos que protegen el café y mantienen la biodiversidad</li>
+                </ul>
+
+                <h3>2. Cosecha (2 temporadas anuales)</h3>
+                <p>Colombia tiene dos cosechas principales: cosecha principal (septiembre-diciembre) y mitaca (abril-junio).</p>
+                <ul>
+                    <li><strong>Recolección selectiva:</strong> Solo granos maduros (cerezas rojas)</li>
+                    <li><strong>Método:</strong> Manual, preservando calidad y evitando daño a las plantas</li>
+                    <li><strong>Rendimiento promedio:</strong> 2.4 toneladas de café pergamino seco por hectárea</li>
+                </ul>
+
+                <h3>3. Beneficio Húmedo (24-48 horas post-cosecha)</h3>
+                <p>Proceso crítico que define la calidad final del café:</p>
+                <ul>
+                    <li><strong>Despulpado:</strong> Separación de la pulpa del grano</li>
+                    <li><strong>Fermentación:</strong> 12-18 horas para degradar el mucílago</li>
+                    <li><strong>Lavado:</strong> Canales de correteo con agua limpia de montaña</li>
+                    <li><strong>Clasificación:</strong> Por densidad y tamaño</li>
+                </ul>
+
+                <h3>4. Secado (8-15 días)</h3>
+                <ul>
+                    <li><strong>Secado solar:</strong> En patios de cemento o secadores parabólicos</li>
+                    <li><strong>Secado mecánico:</strong> Silos guardiolas a baja temperatura (controlado)</li>
+                    <li><strong>Humedad objetivo:</strong> 10-12% para almacenamiento óptimo</li>
+                </ul>
+
+                <h3>5. Trilla y Clasificación</h3>
+                <ul>
+                    <li><strong>Trillado:</strong> Remoción del pergamino, obtención del café verde</li>
+                    <li><strong>Clasificación electrónica:</strong> Por color, detectando defectos</li>
+                    <li><strong>Clasificación por tamaño:</strong> Mallas 17, 18 (exportación premium)</li>
+                    <li><strong>Catación:</strong> Panel de catadores certificados (puntuación SCA)</li>
+                </ul>
+
+                <h3>6. Tostado (Para venta directa)</h3>
+                <p>Contamos con planta de tostión propia con capacidad de 2 toneladas diarias:</p>
+                <ul>
+                    <li><strong>Perfiles de tueste:</strong> Claro, medio, oscuro según mercado</li>
+                    <li><strong>Control de calidad:</strong> Medición de color Agtron, desarrollo del tueste</li>
+                    <li><strong>Desgasificación:</strong> 24-48 horas antes de empacar</li>
+                </ul>
+
+                <h3>7. Empaque y Almacenamiento</h3>
+                <ul>
+                    <li><strong>Café verde:</strong> Sacos GrainPro para exportación (60-70 kg)</li>
+                    <li><strong>Café tostado:</strong> Bolsas con válvula unidireccional (250g, 500g, 1kg)</li>
+                    <li><strong>Etiquetado:</strong> Origen único, trazabilidad completa, certificaciones</li>
+                    <li><strong>Almacén:</strong> Temperatura controlada 15-20°C, humedad relativa 60-70%</li>
+                </ul>
+
+                <h2>🌍 Impacto Social y Ambiental</h2>
+
+                <div class="info-box">
+                    <h3>💚 Nuestro Compromiso con la Sostenibilidad</h3>
+                    <p><strong>Certificaciones:</strong></p>
+                    <ul>
+                        <li>✅ Rainforest Alliance Certified</li>
+                        <li>✅ Fair Trade (Comercio Justo)</li>
+                        <li>✅ Organic (USDA y EU)</li>
+                        <li>✅ UTZ Certified (trazabilidad)</li>
+                        <li>✅ Carbon Neutral (compensación de huella)</li>
+                    </ul>
+                    
+                    <p><strong>Prácticas Sostenibles:</strong></p>
+                    <ul>
+                        <li>🌳 Reforestación: 10,000 árboles nativos plantados anualmente</li>
+                        <li>💧 Tratamiento de aguas mieles (cero vertimiento contaminante)</li>
+                        <li>♻️ Compostaje de pulpa para fertilizante orgánico</li>
+                        <li>🐝 Conservación de polinizadores y fauna nativa</li>
+                        <li>🔋 Energía solar en 60% de las instalaciones</li>
+                    </ul>
+                </div>
+
+                <h2>💼 Del Campo al E-Commerce</h2>
+
+                <h3>¿Por Qué Venta Directa Online?</h3>
+                <p><strong>1. Eliminación de Intermediarios</strong><br>
+                Tradicionalmente, el café pasa por: productor → cooperativa → exportador → importador → tostador → distribuidor → minorista → consumidor. Cada intermediario suma su margen. Con e-commerce:</p>
+                <ul>
+                    <li>✅ Productor → Consumidor (venta directa B2C)</li>
+                    <li>✅ Productor → Tostador/Café especializado (B2B)</li>
+                    <li>📈 Aumento del margen del productor: del 10% al 45%</li>
+                    <li>📉 Precio final para el consumidor: -15% vs retail tradicional</li>
+                </ul>
+
+                <p><strong>2. Trazabilidad y Storytelling</strong><br>
+                Los consumidores modernos quieren saber:</p>
+                <ul>
+                    <li>📍 De dónde viene su café (finca específica, lote, altitud)</li>
+                    <li>👨‍🌾 Quién lo produjo (historia del caficultor)</li>
+                    <li>🌱 Cómo se cultivó (prácticas ambientales, certificaciones)</li>
+                    <li>💰 Cuánto recibe el productor (transparencia de precios)</li>
+                </ul>
+
+                <p><strong>3. Mercado Global de Cafés Especiales</strong><br>
+                El segmento de cafés especiales (SCA 80+ puntos) crece 15% anual:</p>
+                <ul>
+                    <li>💵 Precio promedio: $18-45 USD por libra (vs $8-12 café comercial)</li>
+                    <li>🎯 Público objetivo: Millennials y Gen Z urbanos, ingresos medio-altos</li>
+                    <li>📍 Mercados principales: USA, Europa, Asia-Pacífico</li>
+                </ul>
+
+                <h2>🛒 Nuestra Estrategia E-Commerce</h2>
+
+                <h3>Plataforma: Tienda Propia + Marketplaces</h3>
+                <p><strong>Tienda propia (Shopify):</strong></p>
+                <ul>
+                    <li>Catálogo completo de productos</li>
+                    <li>Suscripciones mensuales (30% de ventas)</li>
+                    <li>Blog educativo sobre café</li>
+                    <li>Programa de lealtad</li>
+                </ul>
+
+                <p><strong>Marketplaces complementarios:</strong></p>
+                <ul>
+                    <li>Amazon (alcance USA, Fulfillment by Amazon)</li>
+                    <li>Mercado Libre (mercado latinoamericano)</li>
+                    <li>Etsy (posicionamiento artesanal)</li>
+                </ul>
+
+                <h3>Línea de Productos</h3>
+                <p><strong>1. Café en Grano (40% ventas)</strong></p>
+                <ul>
+                    <li>Origen único - Finca específica ($24/lb)</li>
+                    <li>Mezcla signature ($18/lb)</li>
+                    <li>Ediciones limitadas - micro-lotes ($35-50/lb)</li>
+                </ul>
+
+                <p><strong>2. Café Molido (30% ventas)</strong></p>
+                <ul>
+                    <li>Múltiples granulometrías (espresso, filtro, prensa francesa)</li>
+                    <li>Empaque con válvula desgasificación</li>
+                </ul>
+
+                <p><strong>3. Cápsulas Compostables (20% ventas)</strong></p>
+                <ul>
+                    <li>Compatibles Nespresso</li>
+                    <li>Material 100% biodegradable</li>
+                </ul>
+
+                <p><strong>4. Accesorios y Experiencias (10% ventas)</strong></p>
+                <ul>
+                    <li>Métodos de preparación (V60, Chemex, Prensa)</li>
+                    <li>Tours virtuales a la finca</li>
+                    <li>Kits de catación</li>
+                </ul>
+
+                <h2>📦 Logística Internacional</h2>
+
+                <h3>Desafío: Frescura y Rapidez</h3>
+                <p>El café tostado alcanza su mejor punto 7-21 días post-tostión. Nuestra solución:</p>
+                <ul>
+                    <li>🔥 <strong>Tostado bajo demanda:</strong> Se tuesta cuando se recibe el pedido</li>
+                    <li>📦 <strong>Empaque hermético:</strong> Bolsas con válvula + nitrógeno</li>
+                    <li>✈️ <strong>Envíos:</strong>
+                        <ul>
+                            <li>Colombia: 2-4 días (Coordinadora, Servientrega)</li>
+                            <li>USA: 5-7 días (DHL Express)</li>
+                            <li>Europa: 7-10 días (DHL, UPS)</li>
+                        </ul>
+                    </li>
+                    <li>📍 <strong>Tracking completo:</strong> Desde la tostión hasta la puerta</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h3>🎯 Modelo de Suscripción</h3>
+                    <p>30% de nuestros clientes son suscriptores recurrentes:</p>
+                    <ul>
+                        <li><strong>Frecuencia:</strong> Semanal, quincenal, mensual</li>
+                        <li><strong>Descuento:</strong> 15% sobre precio regular</li>
+                        <li><strong>Flexibilidad:</strong> Pausa, modifica o cancela en cualquier momento</li>
+                        <li><strong>Sorpresas:</strong> Cada 3 meses, micro-lote exclusivo gratis</li>
+                        <li><strong>Retención:</strong> 78% a 6 meses (vs 45% industria)</li>
+                    </ul>
+                </div>
+
+                <h2>Conclusión</h2>
+                <p>La combinación de producción a gran escala (500 hectáreas) con venta directa por e-commerce nos permite:</p>
+                <ul>
+                    <li>✅ Mantener control de calidad de principio a fin</li>
+                    <li>✅ Ofrecer precios competitivos manteniendo rentabilidad</li>
+                    <li>✅ Garantizar frescura del producto</li>
+                    <li>✅ Contar una historia auténtica al consumidor</li>
+                    <li>✅ Generar impacto social en las comunidades cafeteras</li>
+                    <li>✅ Operar de manera sostenible y regenerativa</li>
+                </ul>
+
+                <p>En el próximo artículo, profundizaremos en las estrategias de Marketing Mix (4P) y las 4C aplicadas específicamente a nuestro negocio de café e-commerce.</p>
+            </div>
+        </div>
+
+        <!-- FULL POST 4: MARKETING 4P + 4C -->
+        <div id="post4" class="full-post">
+            <a href="#" class="back-button" onclick="showHome(); return false;">← Volver al inicio</a>
+            
+            <h1 class="post-full-title">📈 Las 4P + 4C del Café E-Commerce</h1>
+            
+            <div class="post-full-content">
+                <p>El éxito de nuestro e-commerce de café colombiano se basa en la combinación estratégica del <strong>Marketing Mix tradicional (4P)</strong> con el enfoque moderno centrado en el cliente <strong>(4C)</strong>. Veamos cómo aplicamos cada elemento.</p>
+
+                <h2>🎯 Las 4P del Marketing Mix</h2>
+
+                <h3>1. PRODUCTO (Product)</h3>
+                
+                <p><strong>Producto Core:</strong><br>
+                Café colombiano de origen único, 100% arábica, cultivado a 1,400-1,800 msnm en el Eje Cafetero.</p>
+
+                <p><strong>Niveles del Producto:</strong></p>
+                
+                <p><em>a) Producto Básico:</em></p>
+                <ul>
+                    <li>Café tostado en grano o molido</li>
+                    <li>Beneficio: despertar, energía, placer sensorial</li>
+                </ul>
+
+                <p><em>b) Producto Real:</em></p>
+                <ul>
+                    <li><strong>Calidad:</strong> Puntuación SCA 83-88 puntos (café especial)</li>
+                    <li><strong>Características:</strong>
+                        <ul>
+                            <li>Notas de cata: Caramelo, chocolate, frutos rojos, cítricos</li>
+                            <li>Cuerpo medio-alto, acidez brillante</li>
+                            <li>Dulzor natural pronunciado</li>
+                        </ul>
+                    </li>
+                    <li><strong>Empaque:</strong>
+                        <ul>
+                            <li>Bolsas kraft con válvula desgasificación</li>
+                            <li>Diseño minimalista premium</li>
+                            <li>QR code que lleva a historia de la finca</li>
+                            <li>Fecha exacta de tostión impresa</li>
+                        </ul>
+                    </li>
+                    <li><strong>Marca:</strong> "Café de los Andes - Del Caficultor a tu Taza"</li>
+                    <li><strong>Certificaciones:</strong> Rainforest, Fair Trade, Organic</li>
+                </ul>
+
+                <p><em>c) Producto Aumentado:</em></p>
+                <ul>
+                    <li>Garantía de satisfacción 100% (devolución sin preguntas)</li>
+                    <li>Guía de preparación personalizada según método</li>
+                    <li>Acceso a comunidad exclusiva de "Coffee Lovers"</li>
+                    <li>Masterclasses virtuales de barismo</li>
+                    <li>Trazabilidad completa (lote, altitud, fecha cosecha)</li>
+                    <li>Programa "Adopta un Cafeto" (suscriptores premium)</li>
+                </ul>
+
+                <p><strong>Línea de Productos:</strong></p>
+                <ul>
+                    <li><strong>Línea Origen Único:</strong> Cafés de fincas específicas ($24-32/lb)</li>
+                    <li><strong>Línea Mezclas:</strong> Blends signature equilibrados ($18-22/lb)</li>
+                    <li><strong>Línea Limitada:</strong> Micro-lotes excepcionales ($40-60/lb)</li>
+                    <li><strong>Línea Descafeinado:</strong> Proceso Swiss Water ($20/lb)</li>
+                    <li><strong>Cápsulas:</strong> Compatible Nespresso, biodegradables ($0.80/unidad)</li>
+                </ul>
+
+                <div class="info-box">
+                    <h3>🎨 Diferenciación del Producto</h3>
+                    <p><strong>VS Café comercial (Nescafé, Juan Valdez retail):</strong> Calidad superior, frescura garantizada, trazabilidad</p>
+                    <p><strong>VS Café especial competencia (Blue Bottle, Intelligentsia):</strong> Precio más competitivo, venta directa del productor, impacto social directo</p>
+                </div>
+
+                <h3>2. PRECIO (Price)</h3>
+
+                <p><strong>Estrategia de Precios: Valor Premium con Justificación</strong></p>
+
+                <p><strong>Estructura de Costos (por libra - 454g):</strong></p>
+                <ul>
+                    <li>Café verde (costo producción): $4.20</li>
+                    <li>Tostado + empaque: $2.80</li>
+                    <li>Logística + almacenamiento: $1.50</li>
+                    <li>Marketing + plataforma: $2.50</li>
+                    <li>Costo total: $11.00</li>
+                </ul>
+
+                <p><strong>Precios al Consumidor:</strong></p>
+                <ul>
+                    <li>Mezcla Signature: $18/lb (margen 64%)</li>
+                    <li>Origen Único: $24-28/lb (margen 118-154%)</li>
+                    <li>Micro-lotes: $40-60/lb (margen 264-445%)</li>
+                </ul>
+
+                <p><strong>Justificación del Precio Premium:</strong></p>
+                <ul>
+                    <li>✅ Calidad verificable (puntuación SCA)</li>
+                    <li>✅ Frescura (tostado < 7 días antes de envío)</li>
+                    <li>✅ Trazabilidad completa</li>
+                    <li>✅ Impacto social (45% del precio va al productor vs 10% tradicional)</li>
+                    <li>✅ Certificaciones orgánicas y sostenibles</li>
+                </ul>
+
+                <p><strong>Estrategias de Precio:</strong></p>
+                
+                <p><em>a) Precio de Penetración Inicial:</em></p>
+                <ul>
+                    <li>Primeros 3 meses: -20% en primer pedido</li>
+                    <li>Objetivo: construir base de clientes</li>
+                </ul>
+
+                <p><em>b) Precio Psicológico:</em></p>
+                <ul>
+                    <li>$17.99 en lugar de $18.00</li>
+                    <li>Presentación por libra (no por 250g como competencia)</li>
+                </ul>
+
+                <p><em>c) Descuentos por Volumen:</em></p>
+                <ul>
+                    <li>2 libras: -10%</li>
+                    <li>5 libras: -20%</li>
+                    <li>10 libras: -25% + envío gratis</li>
+                </ul>
+
+                <p><em>d) Modelo de Suscripción:</em></p>
+                <ul>
+                    <li>Descuento permanente: -15%</li>
+                    <li>Envío gratis en todos los pedidos</li>
+                    <li>Regalo cada 3 meses</li>
+                </ul>
+
+                <p><em>e) Precios Dinámicos (Temporada):</em></p>
+                <ul>
+                    <li>Post-cosecha (alta disponibilidad): precios base</li>
+                    <li>Pre-cosecha (stock limitado): +10-15%</li>
+                    <li>Ediciones limitadas: precio de subasta/licitación</li>
+                </ul>
+
+                <h3>3. PLAZA / DISTRIBUCIÓN (Place)</h3>
+
+                <p><strong>Canales de Distribución:</strong></p>
+
+                <p><em>a) Canal Directo Digital (70% ventas):</em></p>
+                <ul>
+                    <li><strong>Tienda propia:</strong> cafelosandes.com (Shopify)</li>
+                    <li><strong>Ventajas:</strong> Control total, mayor margen, datos del cliente, storytelling</li>
+                    <li><strong>Inversión:</strong> $500/mes plataforma + $3,000/mes marketing</li>
+                </ul>
+
+                <p><em>b) Marketplaces (25% ventas):</em></p>
+                <ul>
+                    <li><strong>Amazon:</strong> Alcance USA, Fulfillment by Amazon
+                        <ul>
+                            <li>Comisión: 15%</li>
+                            <li>Ventaja: Prime (envío 2 días)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Mercado Libre:</strong> Latinoamérica
+                        <ul>
+                            <li>Comisión: 12-16%</li>
+                            <li>Ventaja: Penetración mercado local</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <p><em>c) B2B Directo (5% ventas):</em></p>
+                <ul>
+                    <li>Cafeterías especializadas (ventas al por mayor)</li>
+                    <li>Restaurantes gourmet</li>
+                    <li>Hoteles boutique</li>
+                </ul>
+
+                <p><strong>Cobertura Geográfica:</strong></p>
+                <ul>
+                    <li><strong>Nacional (Colombia):</strong> Todas las ciudades principales (2-4 días)</li>
+                    <li><strong>USA & Canadá:</strong> 5-7 días (DHL Express)</li>
+                    <li><strong>Europa:</strong> 7-10 días</li>
+                    <li><strong>Asia-Pacífico:</strong> 10-14 días</li>
+                </ul>
+
+                <p><strong>Inventario y Fulfillment:</strong></p>
+                <ul>
+                    <li><strong>Modelo:</strong> Make-to-Order (tostado bajo demanda)</li>
+                    <li><strong>Stock café verde:</strong> 6 meses de inventario</li>
+                    <li><strong>Ventaja:</strong> Frescura máxima, menor capital inmovilizado</li>
+                    <li><strong>Tiempo respuesta:</strong> 24-48h desde pedido hasta despacho</li>
+                </ul>
+
+                <h3>4. PROMOCIÓN (Promotion)</h3>
+
+                <p><strong>Estrategia Integrada de Comunicación:</strong></p>
+
+                <p><em>a) Marketing de Contenidos (Orgánico):</em></p>
+                <ul>
+                    <li><strong>Blog:</strong> Artículos semanales sobre café, cultura, recetas</li>
+                    <li><strong>YouTube:</strong> Tour virtual fincas, métodos preparación, entrevistas caficultores</li>
+                    <li><strong>Instagram:</strong> Fotografía producto, behind-the-scenes, UGC</li>
+                    <li><strong>Email:</strong> Newsletter semanal, educación sobre café</li>
+                    <li><strong>Presupuesto:</strong> $500/mes (principalmente tiempo)</li>
+                </ul>
+
+                <p><em>b) SEO (Orgánico):</em></p>
+                <ul>
+                    <li><strong>Keywords:</strong> "café colombiano online", "café especial Colombia", "comprar café origen"</li>
+                    <li><strong>Objetivo:</strong> Primera página Google para búsquedas de compra</li>
+                    <li><strong>Inversión:</strong> $800/mes (optimización + contenido)</li>
+                </ul>
+
+                <p><em>c) Publicidad Digital (Pagada):</em></p>
+                <ul>
+                    <li><strong>Google Ads:</strong> $1,500/mes
+                        <ul>
+                            <li>Search ads (intención de compra alta)</li>
+                            <li>Shopping ads (catálogo producto)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Meta Ads (Facebook/Instagram):</strong> $1,200/mes
+                        <ul>
+                            <li>Awareness: video storytelling</li>
+                            <li>Conversión: retargeting con descuento</li>
+                        </ul>
+                    </li>
+                    <li><strong>TikTok Ads:</strong> $300/mes (experimental, Gen Z)</li>
+                </ul>
+
+                <p><em>d) Influencer Marketing:</em></p>
+                <ul>
+                    <li><strong>Micro-influencers:</strong> 10-50K seguidores
+                        <ul>
+                            <li>Nicho: café, foodie, lifestyle sostenible</li>
+                            <li>Compensación: Producto gratis + comisión 15%</li>
+                        </ul>
+                    </li>
+                    <li><strong>Embajadores de marca:</strong> 3-5 baristas/caficultores influyentes</li>
+                </ul>
+
+                <p><em>e) Relaciones Públicas:</em></p>
+                <ul>
+                    <li>Notas de prensa en medios especializados</li>
+                    <li>Participación en competencias de barismo</li>
+                    <li>Sponsoring eventos gastronómicos</li>
+                </ul>
+
+                <p><em>f) Promociones y Descuentos:</em></p>
+                <ul>
+                    <li><strong>Bienvenida:</strong> -20% primer pedido (código BIENVENIDA20)</li>
+                    <li><strong>Referidos:</strong> $10 para ti, $10 para tu amigo</li>
+                    <li><strong>Temporada:</strong> Black Friday (-30%), Día del Café (-25%)</li>
+                    <li><strong>Gamificación:</strong> Puntos por compra, reseñas, compartir en redes</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h3>💰 Presupuesto Total de Marketing Mensual</h3>
+                    <ul>
+                        <li>Contenido orgánico: $500</li>
+                        <li>SEO: $800</li>
+                        <li>Google Ads: $1,500</li>
+                        <li>Meta Ads: $1,200</li>
+                        <li>TikTok: $300</li>
+                        <li>Influencers: $400</li>
+                        <li><strong>TOTAL: $4,700/mes</strong></li>
+                        <li><strong>% de Ventas:</strong> ~12% (proyección $40,000/mes ventas)</li>
+                    </ul>
+                </div>
+
+                <h2>💙 Las 4C del Marketing Centrado en el Cliente</h2>
+
+                <h3>1. CONSUMIDOR / CLIENTE (Customer)</h3>
+
+                <p><strong>¿Quién es nuestro cliente ideal?</strong></p>
+
+                <p><em>Perfil Demográfico:</em></p>
+                <ul>
+                    <li><strong>Edad:</strong> 28-45 años (millennials y Gen X)</li>
+                    <li><strong>Ubicación:</strong> Ciudades principales (Bogotá, Medellín, Cali) + USA urbano</li>
+                    <li><strong>Ingreso:</strong> Medio-alto ($50K+ USD anual)</li>
+                    <li><strong>Educación:</strong> Universitaria o superior</li>
+                    <li><strong>Ocupación:</strong> Profesionales, emprendedores, creativos</li>
+                </ul>
+
+                <p><em>Perfil Psicográfico:</em></p>
+                <ul>
+                    <li><strong>Valores:</strong> Sostenibilidad, comercio justo, autenticidad</li>
+                    <li><strong>Estilo de vida:</strong> Urbano, consciente de salud, foodie</li>
+                    <li><strong>Comportamiento:</strong> Early adopters, compran online regularmente</li>
+                    <li><strong>Pasiones:</strong> Café specialty, cocina gourmet, viajes, cultura</li>
+                </ul>
+
+                <p><em>Necesidades y Deseos:</em></p>
+                <ul>
+                    <li>🎯 <strong>Funcional:</strong> Café de excelente sabor, energía matutina</li>
+                    <li>💚 <strong>Emocional:</strong> Sentirse bien con sus decisiones de compra (ética)</li>
+                    <li>🌍 <strong>Social:</strong> Apoyar a pequeños productores, sostenibilidad</li>
+                    <li>🏆 <strong>Ego:</strong> Demostrar conocimiento y buen gusto</li>
+                </ul>
+
+                <p><strong>Buyer Personas:</strong></p>
+
+                <p><em>Persona 1: "Sofía la Consciente"</em></p>
+                <ul>
+                    <li>32 años, diseñadora gráfica en Bogotá</li>
+                    <li>Valora productos artesanales y con historia</li>
+                    <li>Compra online frecuentemente</li>
+                    <li>Busca: Transparencia, sostenibilidad, calidad</li>
+                    <li>Punto de dolor: No confía en marcas comerciales, quiere conexión con el origen</li>
+                </ul>
+
+                <p><em>Persona 2: "David el Conocedor"</em></p>
+                <ul>
+                    <li>38 años, ingeniero de software en Seattle</li>
+                    <li>Entusiasta del café specialty, tiene V60 y espresso en casa</li>
+                    <li>Suscrito a 2-3 marcas de café</li>
+                    <li>Busca: Variedad, micro-lotes, notas de cata únicas</li>
+                    <li>Punto de dolor: Quiere descubrir cafés nuevos y excepcionales</li>
+                </ul>
+
+                <p><em>Persona 3: "Laura la Práctica"</em></p>
+                <ul>
+                    <li>41 años, ejecutiva de marketing en Medellín</li>
+                    <li>Vida ocupada, valora la conveniencia</li>
+                    <li>Compra café en cápsulas o molido</li>
+                    <li>Busca: Calidad sin complicaciones, suscripción automática</li>
+                    <li>Punto de dolor: No quiere quedarse sin café ni tener que acordarse de comprar</li>
+                </ul>
+
+                <h3>2. COSTO (Cost)</h3>
+
+                <p><strong>Costo Total para el Cliente (no solo precio):</strong></p>
+
+                <p><em>a) Costo Monetario:</em></p>
+                <ul>
+                    <li>Precio del producto: $18-40/libra</li>
+                    <li>Envío: $5-15 (gratis en suscripción o pedidos $50+)</li>
+                    <li><strong>Total:</strong> $23-55 por compra típica</li>
+                </ul>
+
+                <p><em>b) Costo de Tiempo:</em></p>
+                <ul>
+                    <li>Navegación web: 3-5 minutos (diseño intuitivo)</li>
+                    <li>Checkout: 2 minutos (One-click para usuarios registrados)</li>
+                    <li>Espera entrega: 2-7 días</li>
+                    <li><strong>Estrategia:</strong> Minimizar fricción con UX optimizada</li>
+                </ul>
+
+                <p><em>c) Costo Psicológico:</em></p>
+                <ul>
+                    <li><strong>Riesgo de calidad:</strong> Mitigado con:
+                        <ul>
+                            <li>Reseñas verificadas (4.8/5 estrellas, 2,400+ reviews)</li>
+                            <li>Garantía satisfacción 100%</li>
+                            <li>Muestras gratis en primer pedido</li>
+                        </ul>
+                    </li>
+                    <li><strong>Riesgo de fraude:</strong> Mitigado con:
+                        <ul>
+                            <li>Certificados SSL, PCI compliance</li>
+                            <li>Opciones pago seguras (PayPal, tarjetas)</li>
+                            <li>Política devoluciones clara</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <p><em>d) Costo de Energía/Esfuerzo:</em></p>
+                <ul>
+                    <li>No necesita ir a tienda física</li>
+                    <li>Entrega a domicilio</li>
+                    <li>Suscripción automatizada (cero esfuerzo recurrente)</li>
+                </ul>
+
+                <p><strong>Comparación de Costo Total:</strong></p>
+                <ul>
+                    <li><strong>Nuestra oferta:</strong> $24/lb + envío gratis + conveniencia = $24 total</li>
+                    <li><strong>Café specialty local:</strong> $28/lb + transporte + tiempo (1-2 horas) = $35-40 total</li>
+                    <li><strong>Amazon café comercial:</strong> $12/lb + envío = $14 total (pero menor calidad)</li>
+                </ul>
+
+                <div class="info-box">
+                    <h3>💡 Percepción de Valor</h3>
+                    <p>El cliente paga $24/lb pero recibe:</p>
+                    <ul>
+                        <li>✅ Café 83+ puntos SCA (vs 75-80 comercial)</li>
+                        <li>✅ Tostado hace < 7 días (vs semanas/meses)</li>
+                        <li>✅ Trazabilidad completa</li>
+                        <li>✅ Impacto social directo</li>
+                        <li>✅ Experiencia educativa (masterclasses, contenido)</li>
+                        <li><strong>Valor percibido: $40-50</strong></li>
+                    </ul>
+                </div>
+
+                <h3>3. CONVENIENCIA (Convenience)</h3>
+
+                <p><strong>Facilidad de Compra y Consumo:</strong></p>
+
+                <p><em>a) Acceso al Producto:</em></p>
+                <ul>
+                    <li><strong>Multicanal:</strong> Web, app móvil, Instagram Shopping, WhatsApp Business</li>
+                    <li><strong>Disponibilidad 24/7:</strong> Compra en cualquier momento</li>
+                    <li><strong>Responsive:</strong> Experiencia perfecta en móvil (70% del tráfico)</li>
+                </ul>
+
+                <p><em>b) Proceso de Compra Simplificado:</em></p>
+                <ul>
+                    <li><strong>Guest checkout:</strong> No necesitas crear cuenta</li>
+                    <li><strong>Auto-fill:</strong> Datos guardados con Google/Apple Pay</li>
+                    <li><strong>One-click:</strong> Usuarios registrados compran en 1 clic</li>
+                    <li><strong>Opciones de pago múltiples:</strong>
+                        <ul>
+                            <li>Tarjetas crédito/débito</li>
+                            <li>PayPal, Mercado Pago</li>
+                            <li>Transferencia bancaria</li>
+                            <li>Pago contra entrega (Colombia)</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <p><em>c) Entrega Conveniente:</em></p>
+                <ul>
+                    <li><strong>Tracking en tiempo real:</strong> Sabe exactamente dónde está tu pedido</li>
+                    <li><strong>Opciones de entrega:</strong>
+                        <ul>
+                            <li>Domicilio</li>
+                            <li>Punto de conveniencia (lockers)</li>
+                            <li>Oficina</li>
+                        </ul>
+                    </li>
+                    <li><strong>Notificaciones:</strong> SMS/Email en cada etapa</li>
+                </ul>
+
+                <p><em>d) Modelo de Suscripción:</em></p>
+                <ul>
+                    <li><strong>Set and forget:</strong> Configura una vez, recibe automáticamente</li>
+                    <li><strong>Flexibilidad total:</strong> Cambia fecha, cantidad, pausa, cancela desde app</li>
+                    <li><strong>Recordatorios inteligentes:</strong> "Tu próximo envío sale en 3 días"</li>
+                </ul>
+
+                <p><em>e) Servicio al Cliente:</em></p>
+                <ul>
+                    <li><strong>Chat en vivo:</strong> Respuesta en < 2 minutos (horario laboral)</li>
+                    <li><strong>WhatsApp Business:</strong> Consultas 24/7</li>
+                    <li><strong>Email:</strong> Respuesta en < 24 horas</li>
+                    <li><strong>Base de conocimiento:</strong> FAQs, guías de preparación, troubleshooting</li>
+                </ul>
+
+                <p><em>f) Experiencia Post-Compra:</em></p>
+                <ul>
+                    <li><strong>Devoluciones sin complicaciones:</strong> Etiqueta prepagada, reembolso automático</li>
+                    <li><strong>Valoración fácil:</strong> Sistema de reseñas integrado</li>
+                    <li><strong>Reorden rápido:</strong> "Comprar de nuevo" en 1 clic</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h3>📱 App Móvil (Lanzamiento Q3 2026)</h3>
+                    <p>Conveniencia máxima:</p>
+                    <ul>
+                        <li>Face ID / Touch ID para checkout</li>
+                        <li>Notificaciones push personalizadas</li>
+                        <li>AR: Visualiza el empaque en tu cocina antes de comprar</li>
+                        <li>Escanea código de barras para reordenar</li>
+                        <li>Programa de lealtad gamificado</li>
+                    </ul>
+                </div>
+
+                <h3>4. COMUNICACIÓN (Communication)</h3>
+
+                <p><strong>Diálogo Bidireccional con el Cliente:</strong></p>
+
+                <p><em>a) Transparencia Total:</em></p>
+                <ul>
+                    <li><strong>Origen:</strong> Cada bolsa muestra:
+                        <ul>
+                            <li>Finca específica</li>
+                            <li>Altitud de cultivo</li>
+                            <li>Variedad de café</li>
+                            <li>Fecha de cosecha</li>
+                            <li>Perfil de tostado</li>
+                            <li>Notas de cata</li>
+                        </ul>
+                    </li>
+                    <li><strong>Trazabilidad blockchain:</strong> Escanea QR, ve todo el recorrido del grano</li>
+                    <li><strong>Precios justos:</strong> Mostramos desglose de precio y cuánto recibe el caficultor</li>
+                </ul>
+
+                <p><em>b) Storytelling Auténtico:</em></p>
+                <ul>
+                    <li><strong>Video-perfiles:</strong> Conoce a los caficultores
+                        <ul>
+                            <li>Historias familiares</li>
+                            <li>Proceso de cultivo</li>
+                            <li>Pasión por el café</li>
+                        </ul>
+                    </li>
+                    <li><strong>Blog:</strong> Educación sin venta directa
+                        <ul>
+                            <li>Guías de preparación</li>
+                            <li>Cultura del café</li>
+                            <li>Sostenibilidad</li>
+                        </ul>
+                    </li>
+                    <li><strong>Detrás de cámaras:</strong> Instagram Stories mostrando día a día en la finca</li>
+                </ul>
+
+                <p><em>c) Contenido Generado por Usuarios (UGC):</em></p>
+                <ul>
+                    <li><strong>Hashtag campaña:</strong> #MiMomentoCafeAndes</li>
+                    <li><strong>Reposting:</strong> Compartimos fotos de clientes disfrutando su café</li>
+                    <li><strong>Reseñas destacadas:</strong> Historias de clientes en web y redes</li>
+                    <li><strong>Concursos:</strong> "Mejor foto de café" - premio: café gratis 1 año</li>
+                </ul>
+
+                <p><em>d) Personalización de Mensajes:</em></p>
+                <ul>
+                    <li><strong>Email segmentado:</strong>
+                        <ul>
+                            <li>Nuevos clientes: Educación + descuento segundo pedido</li>
+                            <li>Clientes recurrentes: Nuevos productos, ediciones limitadas</li>
+                            <li>Inactivos: Win-back campaign con oferta especial</li>
+                        </ul>
+                    </li>
+                    <li><strong>Recomendaciones IA:</strong> "Basado en tu compra de Origen Único Huila, te puede gustar..."</li>
+                </ul>
+
+                <p><em>e) Comunidad:</em></p>
+                <ul>
+                    <li><strong>Grupo privado Facebook:</strong> "Coffee Lovers de los Andes"
+                        <ul>
+                            <li>Recetas</li>
+                            <li>Tips de barismo</li>
+                            <li>Acceso anticipado a micro-lotes</li>
+                            <li>Masterclasses exclusivas</li>
+                        </ul>
+                    </li>
+                    <li><strong>Webinars mensuales:</strong> Caficultor invitado + Q&A</li>
+                </ul>
+
+                <p><em>f) Feedback Loop:</em></p>
+                <ul>
+                    <li><strong>Encuestas post-compra:</strong> "¿Cómo fue tu experiencia?"</li>
+                    <li><strong>Net Promoter Score (NPS):</strong> Medición trimestral</li>
+                    <li><strong>Mejora continua:</strong> Cambios basados en feedback de clientes
+                        <ul>
+                            <li>Ejemplo: Clientes pidieron molido para cold brew → Lanzamos esa opción</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <p><em>g) Respuesta en Redes Sociales:</em></p>
+                <ul>
+                    <li><strong>Tiempo respuesta:</strong> < 1 hora en horario laboral</li>
+                    <li><strong>Tono:</strong> Amigable, educativo, nunca defensivo</li>
+                    <li><strong>Manejo de quejas:</strong> Público → resolución pública (demuestra compromiso)</li>
+                </ul>
+
+                <h2>🎯 Integración 4P + 4C</h2>
+
+                <table style="width: 100%; border-collapse: collapse; margin: 30px 0;">
+                    <thead>
+                        <tr style="background: var(--coffee-dark); color: var(--white);">
+                            <th style="padding: 15px; border: 1px solid var(--coffee-light);">4P (Empresa)</th>
+                            <th style="padding: 15px; border: 1px solid var(--coffee-light);">4C (Cliente)</th>
+                            <th style="padding: 15px; border: 1px solid var(--coffee-light);">Cómo lo integramos</th>
+                        </tr>
+                    </thead>
+                    <tbody style="background: var(--cream);">
+                        <tr>
+                            <td style="padding: 12px; border: 1px solid var(--coffee-light);"><strong>Producto</strong></td>
+                            <td style="padding: 12px; border: 1px solid var(--coffee-light);"><strong>Consumidor</strong></td>
+                            <td style="padding: 12px; border: 1px solid var(--coffee-light);">Desarrollamos productos basados en necesidades de nuestros buyer personas (Sofía, David, Laura)</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px; border: 1px solid var(--coffee-light);"><strong>Precio</strong></td>
+                            <td style="padding: 12px; border: 1px solid var(--coffee-light);"><strong>Costo</strong></td>
+                            <td style="padding: 12px; border: 1px solid var(--coffee-light);">Consideramos costo total (tiempo, esfuerzo, psicológico), no solo precio monetario</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px; border: 1px solid var(--coffee-light);"><strong>Plaza</strong></td>
+                            <td style="padding: 12px; border: 1px solid var(--coffee-light);"><strong>Conveniencia</strong></td>
+                            <td style="padding: 12px; border: 1px solid var(--coffee-light);">Omnicanal, suscripción automática, entrega rápida, proceso checkout 1-clic</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px; border: 1px solid var(--coffee-light);"><strong>Promoción</strong></td>
+                            <td style="padding: 12px; border: 1px solid var(--coffee-light);"><strong>Comunicación</strong></td>
+                            <td style="padding: 12px; border: 1px solid var(--coffee-light);">Diálogo bidireccional, comunidad, transparencia, UGC, personalización</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2>📊 Métricas de Éxito</h2>
+
+                <p><strong>KPIs del Negocio:</strong></p>
+                <ul>
+                    <li>Tasa de conversión web: 2.5% (objetivo 3.5%)</li>
+                    <li>Valor promedio orden: $45</li>
+                    <li>Tasa retención clientes: 42% (objetivo 55%)</li>
+                    <li>Net Promoter Score: 68 (objetivo 75)</li>
+                    <li>Customer Lifetime Value: $480 (objetivo $650)</li>
+                    <li>Costo adquisición cliente: $35 (objetivo <$30)</li>
+                </ul>
+
+                <h2>Conclusión</h2>
+                <p>La combinación estratégica de las <strong>4P del Marketing Mix</strong> con las <strong>4C centradas en el cliente</strong> nos permite crear una propuesta de valor integral para nuestro e-commerce de café colombiano.</p>
+
+                <p>Mientras las 4P nos ayudan a estructurar nuestra oferta desde la perspectiva del negocio, las 4C nos aseguran que cada decisión pone al cliente en el centro, resultando en una experiencia memorable que convierte compradores ocasionales en embajadores de marca leales.</p>
+
+                <p>El café colombiano tiene una historia poderosa que contar - y el e-commerce nos da las herramientas para contarla directamente a cada cliente, taza a taza. ☕</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h2 class="footer-title">Café de los Andes</h2>
+            <p class="footer-text">
+                Del caficultor a tu taza. Conectando las montañas de Colombia con el mundo a través del e-commerce.
+            </p>
+            <p class="footer-credits">
+                📝 Blog creado por:<br>
+                <strong>Valeria Vanegas | Andrés Sanabria | Santiago Lombana</strong><br>
+                Mayo 2026 | Proyecto E-Commerce & Marketing Digital
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function showHome() {
+            document.getElementById('postsGrid').style.display = 'grid';
+            document.querySelectorAll('.full-post').forEach(post => {
+                post.classList.remove('active');
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showPost(postId) {
+            document.getElementById('postsGrid').style.display = 'none';
+            document.querySelectorAll('.full-post').forEach(post => {
+                post.classList.remove('active');
+            });
+            document.getElementById(postId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
